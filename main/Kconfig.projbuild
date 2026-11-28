@@ -23,5 +23,6 @@ menu "Device config"
     config DEVICE_GPIO_BUTTON
         int "Device button GPIO"
         default 28 if IDF_TARGET_ESP32C5
+        default 9  if IDF_TARGET_ESP32C6
         default 0
 endmenu

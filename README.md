@@ -38,8 +38,10 @@ ESP32-H and ESP32-P series are excluded, as they do not include Wi-Fi support.
 
 The following table lists the boards tested so far:
 
-| SoC      | Architecture | Module           | Board                               | Wi-Fi       |
+| SoC      | Architecture | Module / Chip    | Board                               | Wi-Fi       |
 |----------|--------------|------------------|-------------------------------------|-------------|
 | ESP32    | Xtensa       | ESP32-WROOM-32   | (Generic) ESP32 DevKit V1           | 2.4     GHz |
-| ESP32-S3 | Xtensa       | ESP32-S3N8       | Heltec WiFi LoRa 32          (V3)   | 2.4     GHz |
+| ESP32-S3 | Xtensa       | ESP32-S3FN8      | Heltec WiFi LoRa 32          (V3)   | 2.4     GHz |
+| ESP32-S3 | Xtensa       | ESP32-S3-WROOM-1 | Espressif ESP32-S3-DevKitC-1 (V1.1) | 2.4     GHz |
 | ESP32-C5 | RISC-V       | ESP32-C5-WROOM-1 | Espressif ESP32-C5-DevKitC-1 (V1.2) | 2.4 / 5 GHz |
+| ESP32-C6 | RISC-V       | ESP32-C6-WROOM-1 | Espressif ESP32-C6-DevKitC-1 (V1.2) | 2.4     GHz |
