@@ -67,8 +67,12 @@ void uplink_bytes(bc_uplink_t *uplink, uint8_t **bytes, size_t *size) {
                         sizeof(uplink->frame_count)      :
                         0
                     ) +
-                    sizeof(uplink->signature_len) +
-                    uplink->signature_len;
+                    (
+                        uplink_get_signature_type(uplink) != SIGNATURE_TYPE_HLSA ?
+                        sizeof(uplink->signature_len)                            +
+                        uplink->signature_len                                    :
+                        0
+                    );
     // allocate buffer
     uint8_t *buffer   = (uint8_t*) malloc(length);
     uint8_t *position = buffer;
