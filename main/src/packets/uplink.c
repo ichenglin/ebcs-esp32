@@ -69,7 +69,6 @@ void uplink_bytes(bc_uplink_t *uplink, uint8_t **bytes, size_t *size) {
                     ) +
                     (
                         uplink_get_signature_type(uplink) != SIGNATURE_TYPE_HLSA ?
-                        sizeof(uplink->signature_len)                            +
                         uplink->signature_len                                    :
                         0
                     );
@@ -93,8 +92,7 @@ void uplink_bytes(bc_uplink_t *uplink, uint8_t **bytes, size_t *size) {
     if (uplink_get_tx_time_present    (uplink)) byte_add(&position, (const uint8_t*) &uplink->frame_tx_time,   sizeof(uplink->frame_tx_time),   true);
     if (uplink_get_count_present      (uplink)) byte_add(&position, (const uint8_t*) &uplink->frame_count,     6,                               true);
     // copy signature fields
-    if (uplink_get_signature_type(uplink) != SIGNATURE_TYPE_HLSA) byte_add(&position, (const uint8_t*) &uplink->signature_len, sizeof(uplink->signature_len), true);
-    if (uplink_get_signature_type(uplink) != SIGNATURE_TYPE_HLSA) byte_add(&position,                  uplink->signature,      uplink->signature_len,         false);
+    if (uplink_get_signature_type(uplink) != SIGNATURE_TYPE_HLSA) byte_add(&position, uplink->signature, uplink->signature_len, false);
     // return buffer
     *bytes = buffer;
     *size  = length;
