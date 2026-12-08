@@ -15,14 +15,14 @@
 #include "modules/parse.h"
 #include "modules/wifi.h"
 
-#define STATION_CHANNEL ((uint8_t) CONFIG_BOARD_CHANNEL)
+#define AP_CHANNEL ((uint8_t) CONFIG_BOARD_CHANNEL)
 
 void app_sniff(void *buffer, wifi_promiscuous_pkt_type_t type);
 
-static const char *TAG = "STATION";
+static const char *TAG = "AP";
 
 void app_main(void) {
-    if (!wifi_init(STATION_CHANNEL))  { ESP_LOGE(TAG, "Failed to initialize Wi-Fi");             return; }
+    if (!wifi_init(AP_CHANNEL))       { ESP_LOGE(TAG, "Failed to initialize Wi-Fi");             return; }
     if (!wifi_promiscuous(app_sniff)) { ESP_LOGE(TAG, "Failed to start Wi-Fi promiscuous mode"); return; }
     ESP_LOGI(TAG, "Wi-Fi promiscuous mode started successfully!");
 }
