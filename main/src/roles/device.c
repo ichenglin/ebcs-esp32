@@ -14,16 +14,9 @@
 #include "modules/macro.h"
 #include "modules/wifi.h"
 #include "packets/uplink.h"
-
-#define DEVICE_GPIO_BUTTON ((gpio_num_t) CONFIG_DEVICE_GPIO_BUTTON)
-#define DEVICE_CHANNEL     ((uint8_t)    CONFIG_BOARD_CHANNEL)
+#include "roles/device.h"
 
 static const char *TAG = "DEVICE";
-
-void app_init    (void);
-void app_event   (gpio_num_t pin,   gpio_level_t      level);
-void app_scan    (uint16_t   count, wifi_ap_record_t *records);
-void app_transmit(void);
 
 void app_main(void) {
     app_init();
@@ -39,8 +32,16 @@ void app_init(void) {
 void app_event(gpio_num_t pin, gpio_level_t level) {
     if (pin   != DEVICE_GPIO_BUTTON) return;
     if (level != GPIO_EVENT_LOW)     return;
-    if (!wifi_scan(app_scan)) LOG_RETURN(TAG, "Failed to Start Wi-Fi Scan");
-    ESP_LOGI(TAG, "Starting Wi-Fi Scan...");
+    // device modes
+    switch (DEVICE_PAYLOAD) {
+        case PAYLOAD_IDENTIFIER:
+            app_transmit();
+            break;
+        case PAYLOAD_STATIONS:
+            if (!wifi_scan(app_scan)) LOG_RETURN(TAG, "Failed to Start Wi-Fi Scan");
+            ESP_LOGI(TAG, "Starting Wi-Fi Scan...");
+            break;
+    }
 }
 
 void app_scan(uint16_t count, wifi_ap_record_t *records) {

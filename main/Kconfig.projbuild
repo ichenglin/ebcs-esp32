@@ -20,6 +20,17 @@ menu "Board config"
 endmenu
 
 menu "Device config"
+    choice DEVICE_PAYLOAD
+        prompt "Device payload"
+        default DEVICE_PAYLOAD_IDENTIFIER
+
+        config DEVICE_PAYLOAD_IDENTIFIER
+            bool "Identifier"
+
+        config DEVICE_PAYLOAD_STATIONS
+            bool "Stations"
+    endchoice
+
     config DEVICE_GPIO_BUTTON
         int "Device button GPIO"
         default 28 if IDF_TARGET_ESP32C5
