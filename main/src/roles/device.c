@@ -9,6 +9,7 @@
 #include "constants/base.h"
 #include "constants/mac.h"
 #include "constants/uplink.h"
+#include "constants/wifi.h"
 #include "modules/gpio.h"
 #include "modules/macro.h"
 #include "modules/wifi.h"
@@ -20,7 +21,8 @@
 static const char *TAG = "DEVICE";
 
 void app_init    (void);
-void app_event   (gpio_num_t pin, gpio_level_t level);
+void app_event   (gpio_num_t pin,   gpio_level_t      level);
+void app_scan    (uint16_t   count, wifi_ap_record_t *records);
 void app_transmit(void);
 
 void app_main(void) {
@@ -31,14 +33,18 @@ void app_main(void) {
 }
 
 void app_init(void) {
-    if (!wifi_init(DEVICE_CHANNEL)) LOG_RETURN(TAG, "Failed to Initialize Wi-Fi");
-    else                            ESP_LOGI  (TAG, "Wi-Fi Initialized");
+    if (!wifi_init((INIT_INJECT | INIT_SCAN), DEVICE_CHANNEL)) LOG_RETURN(TAG, "Failed to Initialize Wi-Fi");
 }
 
 void app_event(gpio_num_t pin, gpio_level_t level) {
     if (pin   != DEVICE_GPIO_BUTTON) return;
     if (level != GPIO_EVENT_LOW)     return;
-    ESP_LOGI(TAG, "Transmitting Uplink Packet...");
+    if (!wifi_scan(app_scan)) LOG_RETURN(TAG, "Failed to Start Wi-Fi Scan");
+    ESP_LOGI(TAG, "Starting Wi-Fi Scan...");
+}
+
+void app_scan(uint16_t count, wifi_ap_record_t *records) {
+    ESP_LOGI(TAG, "Wi-Fi Scan Completed: %d APs found", count);
     app_transmit();
 }
 
@@ -68,4 +74,5 @@ void app_transmit(void) {
     uplink_bytes(&uplink, &bytes, &size);
     esp_wifi_80211_tx(WIFI_IF_STA, bytes, size, true);
     uplink_free(&bytes);
+    ESP_LOGI(TAG, "Transmitted Uplink Packet");
 }

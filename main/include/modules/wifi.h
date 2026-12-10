@@ -3,7 +3,12 @@
 
 #include "esp_wifi.h"
 
-bool wifi_init       (uint8_t               channel);
+#include "constants/wifi.h"
+
+typedef void (*wifi_scan_cb_t)(uint16_t count, wifi_ap_record_t *records);
+
+bool wifi_init       (wifi_init_t           option, uint8_t channel);
+bool wifi_scan       (wifi_scan_cb_t        callback);
 bool wifi_promiscuous(wifi_promiscuous_cb_t callback);
 bool wifi_mac        (uint8_t              *mac);
 

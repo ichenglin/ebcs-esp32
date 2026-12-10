@@ -7,6 +7,7 @@
 #include "constants/action.h"
 #include "constants/base.h"
 #include "constants/dot11.h"
+#include "constants/wifi.h"
 #include "packets/action.h"
 #include "packets/base.h"
 #include "packets/dot11.h"
@@ -22,8 +23,8 @@ void app_sniff(void *buffer, wifi_promiscuous_pkt_type_t type);
 static const char *TAG = "AP";
 
 void app_main(void) {
-    if (!wifi_init(AP_CHANNEL))       { ESP_LOGE(TAG, "Failed to initialize Wi-Fi");             return; }
-    if (!wifi_promiscuous(app_sniff)) { ESP_LOGE(TAG, "Failed to start Wi-Fi promiscuous mode"); return; }
+    if (!wifi_init(INIT_MONITOR, AP_CHANNEL)) { ESP_LOGE(TAG, "Failed to initialize Wi-Fi");             return; }
+    if (!wifi_promiscuous(app_sniff))         { ESP_LOGE(TAG, "Failed to start Wi-Fi promiscuous mode"); return; }
     ESP_LOGI(TAG, "Wi-Fi promiscuous mode started successfully!");
 }
 
