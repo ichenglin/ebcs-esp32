@@ -16,7 +16,12 @@ See [IEEE 802.11bc Python Implementation](https://github.com/ichenglin/80211bc-e
 
 ## Setup Environment
 
-Configure the target device and flashing settings. For example:
+In Visual Studio Code, open `View > Command Palette` (or press `F1`),
+and select `ESP-IDF: Add VS Code Configuration Folder`.
+This will generate the necessary configuration files under the `.vscode/` directory.
+
+Once the configuration files have been generated, configure the target device and flashing settings.
+The following provides an example configuration:
 
 - Device Target: `esp32c5`
 - Serial Port: `/dev/ttyUSB0`
