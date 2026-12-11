@@ -83,9 +83,9 @@ void uplink_bytes(bc_uplink_t *uplink, uint8_t **bytes, size_t *size) {
     // copy required uplink fields
     byte_add(&position, (const uint8_t*) &uplink->flags,       sizeof(uplink->flags),       false);
     byte_add(&position, (const uint8_t*) &uplink->uri_len,     sizeof(uplink->uri_len),     false);
-    byte_add(&position,                  uplink->uri,          uplink->uri_len,             false);
+    byte_add(&position,                   uplink->uri,         uplink->uri_len,             false);
     byte_add(&position, (const uint8_t*) &uplink->payload_len, sizeof(uplink->payload_len), true);
-    byte_add(&position,                  uplink->payload,      uplink->payload_len,         false);
+    byte_add(&position,                   uplink->payload,     uplink->payload_len,         false);
     // copy optional uplink fields
     if (uplink_get_certificate_present(uplink)) byte_add(&position, (const uint8_t*) &uplink->certificate_len, sizeof(uplink->certificate_len), true);
     if (uplink_get_certificate_present(uplink)) byte_add(&position,                  uplink->certificate,      uplink->certificate_len,         false);

@@ -10,6 +10,7 @@
 #include "constants/mac.h"
 #include "constants/uplink.h"
 #include "constants/wifi.h"
+#include "fields/payload.h"
 #include "modules/gpio.h"
 #include "modules/macro.h"
 #include "modules/wifi.h"
@@ -35,7 +36,7 @@ void app_event(gpio_num_t pin, gpio_level_t level) {
     // device modes
     switch (DEVICE_PAYLOAD) {
         case PAYLOAD_IDENTIFIER:
-            app_transmit();
+            app_transmit(NULL, 0);
             break;
         case PAYLOAD_STATIONS:
             if (!wifi_scan(app_scan)) LOG_RETURN(TAG, "Failed to Start Wi-Fi Scan");
@@ -44,16 +45,26 @@ void app_event(gpio_num_t pin, gpio_level_t level) {
     }
 }
 
-void app_scan(uint16_t count, wifi_ap_record_t *records) {
+void app_scan(wifi_ap_record_t *records, uint16_t count) {
     ESP_LOGI(TAG, "Wi-Fi Scan Completed: %d APs found", count);
-    app_transmit();
+    app_transmit(records, count);
 }
 
-void app_transmit(void) {
+void app_transmit(wifi_ap_record_t *records, uint16_t count) {
     // new uplink packet
-    uint32_t now = (uint32_t) time(NULL);
-    bc_uplink_t uplink;
-    uplink_init(&uplink);
+    uint32_t     now = (uint32_t) time(NULL);
+    bc_payload_t payload;
+    bc_uplink_t  uplink;
+    uint8_t     *payload_buffer;
+    size_t       payload_size;
+    uint8_t     *uplink_buffer;
+    size_t       uplink_size;
+    payload_init(&payload);
+    uplink_init (&uplink);
+    // payload fields
+    payload_set_identifier(&payload, MAC_EBCS(0x01, 0x02, 0x03));
+    payload_set_stations  (&payload, records, count);
+    payload_bytes         (&payload, &payload_buffer, &payload_size);
     // dot11
     wifi_mac             (uplink.dot11.source);
     dot11_set_destination(&uplink.dot11, MAC_BROADCAST);
@@ -63,17 +74,15 @@ void app_transmit(void) {
     base_set_action    (&uplink.base,   ACTION_VALUE_UPLINK);
     // uplink fields
     static const uint8_t uri[]       = "localhost:1112";
-    static const uint8_t payload[]   = "Hello World!";
     static const uint8_t signature[] = "";
     uplink_set_tx_time  (&uplink, now);
-    uplink_set_uri      (&uplink, uri,       (sizeof(uri)       - 1));
-    uplink_set_payload  (&uplink, payload,   (sizeof(payload)   - 1));
-    uplink_set_signature(&uplink, signature, (sizeof(signature) - 1), SIGNATURE_TYPE_HLSA);
+    uplink_set_payload  (&uplink, payload_buffer, payload_size);
+    uplink_set_uri      (&uplink, uri,            (sizeof(uri)       - 1));
+    uplink_set_signature(&uplink, signature,      (sizeof(signature) - 1), SIGNATURE_TYPE_HLSA);
     // transmit uplink packet
-    uint8_t *bytes;
-    size_t   size;
-    uplink_bytes(&uplink, &bytes, &size);
-    esp_wifi_80211_tx(WIFI_IF_STA, bytes, size, true);
-    uplink_free(&bytes);
+    uplink_bytes     (&uplink, &uplink_buffer, &uplink_size);
+    esp_wifi_80211_tx(WIFI_IF_STA, uplink_buffer, uplink_size, true);
+    uplink_free      (&uplink_buffer);
+    payload_free     (&payload_buffer);
     ESP_LOGI(TAG, "Transmitted Uplink Packet");
 }

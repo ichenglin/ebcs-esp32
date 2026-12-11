@@ -18,6 +18,6 @@ typedef enum {
 #endif
 
 void app_init    (void);
-void app_event   (gpio_num_t pin,   gpio_level_t      level);
-void app_scan    (uint16_t   count, wifi_ap_record_t *records);
-void app_transmit(void);
+void app_event   (gpio_num_t        pin,     gpio_level_t level);
+void app_scan    (wifi_ap_record_t *records, uint16_t     count);
+void app_transmit(wifi_ap_record_t *records, uint16_t     count);

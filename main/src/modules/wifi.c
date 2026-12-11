@@ -55,7 +55,7 @@ static void wifi_scan_handler(void *arg, esp_event_base_t base, int32_t id, void
     if (records                                       == NULL)                    return;
     if (esp_wifi_scan_get_ap_records(&count, records) != ESP_OK) { free(records); return; }
     // invoke the scan callback with the results
-    if (scan_callback) scan_callback(count, records);
+    if (scan_callback) scan_callback(records, count);
     // free the allocated memory
     free(records);
 }

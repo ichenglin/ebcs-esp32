@@ -5,7 +5,7 @@
 
 #include "constants/wifi.h"
 
-typedef void (*wifi_scan_cb_t)(uint16_t count, wifi_ap_record_t *records);
+typedef void (*wifi_scan_cb_t)(wifi_ap_record_t *records, uint16_t count);
 
 bool wifi_init       (wifi_init_t           option, uint8_t channel);
 bool wifi_scan       (wifi_scan_cb_t        callback);
