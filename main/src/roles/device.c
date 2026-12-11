@@ -53,27 +53,29 @@ void app_scan(wifi_ap_record_t *records, uint16_t count) {
 void app_transmit(wifi_ap_record_t *records, uint16_t count) {
     // new uplink packet
     uint32_t     now = (uint32_t) time(NULL);
+    uint8_t      mac[6];
     bc_payload_t payload;
     bc_uplink_t  uplink;
     uint8_t     *payload_buffer;
     size_t       payload_size;
     uint8_t     *uplink_buffer;
     size_t       uplink_size;
+    wifi_mac    (mac);
     payload_init(&payload);
     uplink_init (&uplink);
     // payload fields
-    payload_set_identifier(&payload, MAC_EBCS(0x01, 0x02, 0x03));
+    payload_set_identifier(&payload, mac);
     payload_set_stations  (&payload, records, count);
     payload_bytes         (&payload, &payload_buffer, &payload_size);
     // dot11
-    wifi_mac             (uplink.dot11.source);
+    dot11_set_source     (&uplink.dot11, mac);
     dot11_set_destination(&uplink.dot11, MAC_BROADCAST);
     dot11_set_bssid      (&uplink.dot11, MAC_EBCS(0x01, 0x02, 0x03));
     // action and base
     action_set_category(&uplink.action, ACTION_CATEGORY_PUBLIC);
     base_set_action    (&uplink.base,   ACTION_VALUE_UPLINK);
     // uplink fields
-    static const uint8_t uri[]       = "localhost:1112";
+    static const uint8_t uri[]       = DEVICE_URI;
     static const uint8_t signature[] = "";
     uplink_set_tx_time  (&uplink, now);
     uplink_set_payload  (&uplink, payload_buffer, payload_size);

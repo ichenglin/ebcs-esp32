@@ -31,6 +31,10 @@ menu "Device config"
             bool "Identifier and Stations"
     endchoice
 
+    config DEVICE_URI
+        string "Device uplink uri"
+        default "localhost:1112"
+
     config DEVICE_GPIO_BUTTON
         int "Device button GPIO"
         default 28 if IDF_TARGET_ESP32C5

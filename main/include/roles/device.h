@@ -10,6 +10,7 @@ typedef enum {
 
 #define DEVICE_CHANNEL     ((uint8_t)    CONFIG_BOARD_CHANNEL)
 #define DEVICE_GPIO_BUTTON ((gpio_num_t) CONFIG_DEVICE_GPIO_BUTTON)
+#define DEVICE_URI                       CONFIG_DEVICE_URI
 
 #ifdef CONFIG_DEVICE_PAYLOAD_STATIONS
     #define DEVICE_PAYLOAD PAYLOAD_STATIONS
