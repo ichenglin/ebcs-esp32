@@ -28,7 +28,7 @@ menu "Device config"
             bool "Identifier"
 
         config DEVICE_PAYLOAD_STATIONS
-            bool "Stations"
+            bool "Identifier and Stations"
     endchoice
 
     config DEVICE_GPIO_BUTTON
