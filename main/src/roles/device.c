@@ -21,9 +21,9 @@ static const char *TAG = "DEVICE";
 
 void app_main(void) {
     app_init();
-    gpio_init (DEVICE_GPIO_BUTTON);
-    gpio_event(DEVICE_GPIO_BUTTON);
-    gpio_listener(app_event);
+    gpio_btn_init (DEVICE_GPIO_BUTTON);
+    gpio_btn_event(DEVICE_GPIO_BUTTON);
+    gpio_btn_listener(app_event);
 }
 
 void app_init(void) {
