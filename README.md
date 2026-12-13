@@ -16,7 +16,7 @@ See [IEEE 802.11bc Python Implementation](https://github.com/ichenglin/80211bc-e
 
 ## Setup Environment
 
-In Visual Studio Code, open `View > Command Palette` (or press `F1`),
+In Visual Studio Code, open `View > Command Palette` (or press `Ctrl+Shift+P`),
 and select `ESP-IDF: Add VS Code Configuration Folder`.
 This will generate the necessary configuration files under the `.vscode/` directory.
 

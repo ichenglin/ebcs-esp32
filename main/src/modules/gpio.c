@@ -31,6 +31,14 @@ void gpio_btn_listener(gpio_callback_t callback) {
     gpio_callback = callback;
 }
 
+void gpio_led_init(gpio_num_t pin, gpio_mode_t mode) {
+    gpio_set_direction(pin, mode);
+}
+
+void gpio_led_set(gpio_num_t pin, uint32_t level) {
+    gpio_set_level(pin, level);
+}
+
 static void _gpio_btn_task(void *arg) {
     gpio_num_t gpio_num;
     while (true) if (xQueueReceive(gpio_queue, &gpio_num, portMAX_DELAY)) {
