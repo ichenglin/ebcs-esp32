@@ -54,8 +54,6 @@ void app_scan(wifi_ap_record_t *records, uint16_t count) {
 }
 
 void app_transmit(wifi_ap_record_t *records, uint16_t count) {
-    // disable LED
-    gpio_led_set(DEVICE_GPIO_LED, DEVICE_LED_OFF);
     // new uplink packet
     uint32_t     now = (uint32_t) time(NULL);
     uint8_t      mac[6];
@@ -92,4 +90,7 @@ void app_transmit(wifi_ap_record_t *records, uint16_t count) {
     uplink_free      (&uplink_buffer);
     payload_free     (&payload_buffer);
     ESP_LOGI(TAG, "Transmitted Uplink Packet");
+    // disable LED
+    vTaskDelay(pdMS_TO_TICKS(50));
+    gpio_led_set(DEVICE_GPIO_LED, DEVICE_LED_OFF);
 }

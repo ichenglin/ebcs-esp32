@@ -46,7 +46,7 @@ menu "Device config"
         default 2
 
     choice DEVICE_POLARITY_LED
-        prompt "Device LED Polarity"
+        prompt "Device LED polarity"
         default DEVICE_POLARITY_LED_HIGH
 
         config DEVICE_POLARITY_LED_HIGH
