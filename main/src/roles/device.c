@@ -28,7 +28,8 @@ static const wifi_scan_config_t config = {
     .channel_bitmap = {
         .ghz_2_channels = DEVICE_SCAN_2,
         .ghz_5_channels = DEVICE_SCAN_5
-    }
+    },
+    .scan_time.active.max = DEVICE_SCAN
 };
 
 void app_main(void) {

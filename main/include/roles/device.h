@@ -11,8 +11,9 @@ typedef enum {
     PAYLOAD_STATIONS   = 1
 } device_payload_t;
 
-#define DEVICE_CHANNEL ((uint8_t) CONFIG_BOARD_CHANNEL)
-#define DEVICE_URI                CONFIG_DEVICE_URI
+#define DEVICE_CHANNEL ((uint8_t)  CONFIG_BOARD_CHANNEL)
+#define DEVICE_SCAN    ((uint32_t) CONFIG_DEVICE_SCAN)
+#define DEVICE_URI                 CONFIG_DEVICE_URI
 
 #if CONFIG_DEVICE_PAYLOAD_STATIONS
     #define DEVICE_PAYLOAD PAYLOAD_STATIONS

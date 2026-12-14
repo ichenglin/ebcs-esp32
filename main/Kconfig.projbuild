@@ -74,6 +74,10 @@ menu "Device config"
             bool "Channels 36-48, 149-161"
     endchoice
 
+    config DEVICE_SCAN
+        int "Device per-channel active scan time (ms)"
+        default 20
+
     config DEVICE_URI
         string "Device uplink uri"
         default "localhost:1112"
