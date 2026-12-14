@@ -13,6 +13,27 @@ menu "Board config"
             bool "Sandbox"
     endchoice
 
+    choice BOARD_POLARITY_LED
+        prompt "Board LED polarity"
+        default BOARD_POLARITY_LED_HIGH
+
+        config BOARD_POLARITY_LED_HIGH
+            bool "Active High"
+
+        config BOARD_POLARITY_LED_LOW
+            bool "Active Low"
+    endchoice
+
+    config BOARD_PIN_LED
+        int "Board LED pin"
+        default 2
+
+    config BOARD_PIN_BUTTON
+        int "Board button pin"
+        default 28 if IDF_TARGET_ESP32C5
+        default 9  if IDF_TARGET_ESP32C6
+        default 0
+
     config BOARD_CHANNEL
         int "Board monitor channel (2.4GHz or 5GHz)"
         range 1 196
@@ -56,25 +77,4 @@ menu "Device config"
     config DEVICE_URI
         string "Device uplink uri"
         default "localhost:1112"
-
-    config DEVICE_GPIO_BUTTON
-        int "Device button GPIO"
-        default 28 if IDF_TARGET_ESP32C5
-        default 9  if IDF_TARGET_ESP32C6
-        default 0
-
-    config DEVICE_GPIO_LED
-        int "Device LED GPIO"
-        default 2
-
-    choice DEVICE_POLARITY_LED
-        prompt "Device LED polarity"
-        default DEVICE_POLARITY_LED_HIGH
-
-        config DEVICE_POLARITY_LED_HIGH
-            bool "Active High"
-
-        config DEVICE_POLARITY_LED_LOW
-            bool "Active Low"
-    endchoice
 endmenu

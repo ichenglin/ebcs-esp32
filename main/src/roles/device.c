@@ -15,6 +15,7 @@
 #include "modules/macro.h"
 #include "modules/wifi.h"
 #include "packets/uplink.h"
+#include "roles/board.h"
 #include "roles/device.h"
 
 static const char              *TAG    = "DEVICE";
@@ -32,9 +33,9 @@ static const wifi_scan_config_t config = {
 
 void app_main(void) {
     app_init();
-    gpio_led_init (DEVICE_GPIO_LED, GPIO_MODE_OUTPUT);
-    gpio_btn_init (DEVICE_GPIO_BUTTON);
-    gpio_btn_event(DEVICE_GPIO_BUTTON);
+    gpio_led_init (BOARD_PIN_LED, GPIO_MODE_OUTPUT);
+    gpio_btn_init (BOARD_PIN_BUTTON);
+    gpio_btn_event(BOARD_PIN_BUTTON);
     gpio_btn_listener(app_event);
 }
 
@@ -43,10 +44,10 @@ void app_init(void) {
 }
 
 void app_event(gpio_num_t pin, gpio_level_t level) {
-    if (pin   != DEVICE_GPIO_BUTTON) return;
+    if (pin   != BOARD_PIN_BUTTON) return;
     if (level != GPIO_EVENT_LOW)     return;
     // enable LED
-    gpio_led_set(DEVICE_GPIO_LED, DEVICE_LED_ON);
+    gpio_led_set(BOARD_PIN_LED, BOARD_LED_ON);
     // device modes
     switch (DEVICE_PAYLOAD) {
         case PAYLOAD_IDENTIFIER:
@@ -103,5 +104,5 @@ void app_transmit(wifi_ap_record_t *records, uint16_t count) {
     ESP_LOGI(TAG, "Transmitted Uplink Packet");
     // disable LED
     vTaskDelay(pdMS_TO_TICKS(50));
-    gpio_led_set(DEVICE_GPIO_LED, DEVICE_LED_OFF);
+    gpio_led_set(BOARD_PIN_LED, BOARD_LED_OFF);
 }

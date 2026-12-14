@@ -1,3 +1,6 @@
+#ifndef DEVICE_ROLE_H
+#define DEVICE_ROLE_H
+
 #include <stdint.h>
 
 #include "driver/gpio.h"
@@ -8,10 +11,8 @@ typedef enum {
     PAYLOAD_STATIONS   = 1
 } device_payload_t;
 
-#define DEVICE_CHANNEL     ((uint8_t)    CONFIG_BOARD_CHANNEL)
-#define DEVICE_GPIO_BUTTON ((gpio_num_t) CONFIG_DEVICE_GPIO_BUTTON)
-#define DEVICE_GPIO_LED    ((gpio_num_t) CONFIG_DEVICE_GPIO_LED)
-#define DEVICE_URI                       CONFIG_DEVICE_URI
+#define DEVICE_CHANNEL ((uint8_t) CONFIG_BOARD_CHANNEL)
+#define DEVICE_URI                CONFIG_DEVICE_URI
 
 #if CONFIG_DEVICE_PAYLOAD_STATIONS
     #define DEVICE_PAYLOAD PAYLOAD_STATIONS
@@ -40,15 +41,9 @@ typedef enum {
     #define DEVICE_SCAN_5 0x0
 #endif
 
-#if CONFIG_DEVICE_POLARITY_LED_LOW
-    #define DEVICE_LED_ON  0
-    #define DEVICE_LED_OFF 1
-#else
-    #define DEVICE_LED_ON  1
-    #define DEVICE_LED_OFF 0
-#endif
-
 void app_init    (void);
 void app_event   (gpio_num_t        pin,     gpio_level_t level);
 void app_scan    (wifi_ap_record_t *records, uint16_t     count);
 void app_transmit(wifi_ap_record_t *records, uint16_t     count);
+
+#endif // DEVICE_ROLE_H
