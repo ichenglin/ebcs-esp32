@@ -25,8 +25,8 @@ static const wifi_scan_config_t config = {
     .show_hidden    = true,
     .scan_type      = WIFI_SCAN_TYPE_ACTIVE,
     .channel_bitmap = {
-        .ghz_2_channels = DEVICE_SCAN,
-        .ghz_5_channels = 0
+        .ghz_2_channels = DEVICE_SCAN_2,
+        .ghz_5_channels = DEVICE_SCAN_5
     }
 };
 

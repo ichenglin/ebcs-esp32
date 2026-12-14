@@ -19,10 +19,25 @@ typedef enum {
     #define DEVICE_PAYLOAD PAYLOAD_IDENTIFIER
 #endif
 
-#if CONFIG_DEVICE_CHANNELS_MAJOR
-    #define DEVICE_SCAN (BIT(1) | BIT(6) | BIT(11))
+#if CONFIG_DEVICE_CHANNELS_2_MAJOR
+    #define DEVICE_SCAN_2 ( \
+        WIFI_CHANNEL_1 |    \
+        WIFI_CHANNEL_6 |    \
+        WIFI_CHANNEL_11     \
+    )
 #else
-    #define DEVICE_SCAN 0x0
+    #define DEVICE_SCAN_2 0x0
+#endif
+
+#if CONFIG_DEVICE_CHANNELS_5_MAJOR
+    #define DEVICE_SCAN_5 (                   \
+        WIFI_CHANNEL_36  | WIFI_CHANNEL_40  | \
+        WIFI_CHANNEL_44  | WIFI_CHANNEL_48  | \
+        WIFI_CHANNEL_149 | WIFI_CHANNEL_153 | \
+        WIFI_CHANNEL_157 | WIFI_CHANNEL_161   \
+    )
+#else
+    #define DEVICE_SCAN_5 0x0
 #endif
 
 #if CONFIG_DEVICE_POLARITY_LED_LOW

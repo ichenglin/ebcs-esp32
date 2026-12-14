@@ -31,15 +31,26 @@ menu "Device config"
             bool "Identifier and Stations"
     endchoice
 
-    choice DEVICE_CHANNELS
+    choice DEVICE_CHANNELS_2
         prompt "Device scan channels (2.4Ghz)"
-        default DEVICE_CHANNELS_ALL
+        default DEVICE_CHANNELS_2_ALL
 
-        config DEVICE_CHANNELS_ALL
+        config DEVICE_CHANNELS_2_ALL
             bool "All Channels"
 
-        config DEVICE_CHANNELS_MAJOR
+        config DEVICE_CHANNELS_2_MAJOR
             bool "Channels 1, 6, 11"
+    endchoice
+
+    choice DEVICE_CHANNELS_5
+        prompt "Device scan channels (5Ghz)"
+        default DEVICE_CHANNELS_5_ALL
+
+        config DEVICE_CHANNELS_5_ALL
+            bool "All Channels"
+
+        config DEVICE_CHANNELS_5_MAJOR
+            bool "Channels 36-48, 149-161"
     endchoice
 
     config DEVICE_URI
