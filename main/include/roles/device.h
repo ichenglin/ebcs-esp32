@@ -45,6 +45,10 @@ typedef enum {
         WIFI_CHANNEL_149 | WIFI_CHANNEL_153 | \
         WIFI_CHANNEL_157 | WIFI_CHANNEL_161   \
     )
+#elif CONFIG_DEVICE_CHANNELS_5_LIMITED
+    #define DEVICE_SCAN_5 (                   \
+        WIFI_CHANNEL_36  | WIFI_CHANNEL_149   \
+    )
 #elif CONFIG_DEVICE_CHANNELS_5_OFF
     #define DEVICE_SCAN_5 BIT(0)
 #else

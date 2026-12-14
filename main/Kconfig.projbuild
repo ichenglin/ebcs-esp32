@@ -79,6 +79,9 @@ menu "Device config"
         config DEVICE_CHANNELS_5_NDFS
             bool "Channels 36-48, 149-161"
 
+        config DEVICE_CHANNELS_5_LIMITED
+            bool "Channels 36, 149"
+
         config DEVICE_CHANNELS_5_OFF
             bool "Disabled"
     endchoice
