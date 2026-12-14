@@ -17,7 +17,18 @@
 #include "packets/uplink.h"
 #include "roles/device.h"
 
-static const char *TAG = "DEVICE";
+static const char              *TAG    = "DEVICE";
+static const wifi_scan_config_t config = {
+    .ssid           = NULL, // scan all SSIDs
+    .bssid          = NULL, // scan all BSSIDs
+    .channel        = 0,    // use channel bitmap
+    .show_hidden    = true,
+    .scan_type      = WIFI_SCAN_TYPE_ACTIVE,
+    .channel_bitmap = {
+        .ghz_2_channels = DEVICE_SCAN,
+        .ghz_5_channels = 0
+    }
+};
 
 void app_main(void) {
     app_init();
@@ -42,7 +53,7 @@ void app_event(gpio_num_t pin, gpio_level_t level) {
             app_transmit(NULL, 0);
             break;
         case PAYLOAD_STATIONS:
-            if (!wifi_scan(app_scan)) LOG_RETURN(TAG, "Failed to Start Wi-Fi Scan");
+            if (!wifi_scan(config, app_scan)) LOG_RETURN(TAG, "Failed to Start Wi-Fi Scan");
             ESP_LOGI(TAG, "Starting Wi-Fi Scan...");
             break;
     }

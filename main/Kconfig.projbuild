@@ -14,7 +14,7 @@ menu "Board config"
     endchoice
 
     config BOARD_CHANNEL
-        int "Board Wi-Fi channel (2.4GHz or 5GHz)"
+        int "Board monitor channel (2.4GHz or 5GHz)"
         range 1 196
         default 1
 endmenu
@@ -29,6 +29,17 @@ menu "Device config"
 
         config DEVICE_PAYLOAD_STATIONS
             bool "Identifier and Stations"
+    endchoice
+
+    choice DEVICE_CHANNELS
+        prompt "Device scan channels (2.4Ghz)"
+        default DEVICE_CHANNELS_ALL
+
+        config DEVICE_CHANNELS_ALL
+            bool "All Channels"
+
+        config DEVICE_CHANNELS_MAJOR
+            bool "Channels 1, 6, 11"
     endchoice
 
     config DEVICE_URI

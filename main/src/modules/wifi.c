@@ -30,14 +30,7 @@ bool wifi_init(wifi_init_t option, uint8_t channel) {
     return true;
 }
 
-bool wifi_scan(wifi_scan_cb_t callback) {
-    wifi_scan_config_t config = {
-        .ssid        = NULL, // scan all SSIDs
-        .bssid       = NULL, // scan all BSSIDs
-        .channel     = 0,    // scan all channels
-        .show_hidden = true,
-        .scan_type   = WIFI_SCAN_TYPE_ACTIVE
-    };
+bool wifi_scan(wifi_scan_config_t config, wifi_scan_cb_t callback) {
     scan_callback = callback;
     WIFI_CHECK(esp_wifi_scan_start(&config, false));
     return true;
