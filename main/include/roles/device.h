@@ -31,7 +31,12 @@ typedef enum {
     #define DEVICE_SCAN_2 0x0
 #endif
 
-#if CONFIG_DEVICE_CHANNELS_5_MAJOR
+#if CONFIG_DEVICE_CHANNELS_5_DFS
+    #define DEVICE_SCAN_5 (                   \
+        WIFI_CHANNEL_36  | WIFI_CHANNEL_52  | \
+        WIFI_CHANNEL_100 | WIFI_CHANNEL_149   \
+    )
+#elif CONFIG_DEVICE_CHANNELS_5_NDFS
     #define DEVICE_SCAN_5 (                   \
         WIFI_CHANNEL_36  | WIFI_CHANNEL_40  | \
         WIFI_CHANNEL_44  | WIFI_CHANNEL_48  | \

@@ -70,7 +70,10 @@ menu "Device config"
         config DEVICE_CHANNELS_5_ALL
             bool "All Channels"
 
-        config DEVICE_CHANNELS_5_MAJOR
+        config DEVICE_CHANNELS_5_DFS
+            bool "Channels 36, 52, 100, 149"
+
+        config DEVICE_CHANNELS_5_NDFS
             bool "Channels 36-48, 149-161"
     endchoice
 
