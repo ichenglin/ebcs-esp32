@@ -61,6 +61,9 @@ menu "Device config"
 
         config DEVICE_CHANNELS_2_MAJOR
             bool "Channels 1, 6, 11"
+
+        config DEVICE_CHANNELS_2_OFF
+            bool "Disabled"
     endchoice
 
     choice DEVICE_CHANNELS_5
@@ -75,6 +78,9 @@ menu "Device config"
 
         config DEVICE_CHANNELS_5_NDFS
             bool "Channels 36-48, 149-161"
+
+        config DEVICE_CHANNELS_5_OFF
+            bool "Disabled"
     endchoice
 
     config DEVICE_SCAN
