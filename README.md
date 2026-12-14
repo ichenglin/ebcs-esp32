@@ -17,8 +17,10 @@ See [IEEE 802.11bc Python Implementation](https://github.com/ichenglin/80211bc-e
 ## Setup Environment
 
 In Visual Studio Code, open `View > Command Palette` (or press `Ctrl+Shift+P`),
-and select `ESP-IDF: Add VS Code Configuration Folder`.
-This will generate the necessary configuration files under the `.vscode/` directory.
+and run the following commands:
+
+- `ESP-IDF: Add VS Code Configuration Folder`
+- `ESP-IDF: Run idf.py reconfigure Task`
 
 Once the configuration files have been generated, configure the target device and flashing settings.
 The following provides an example configuration:
