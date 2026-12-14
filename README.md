@@ -31,9 +31,11 @@ Next, open the SDK Configuration Editor (menuconfig) and configure the following
 The values shown are for reference and should be adjusted as needed:
 
 - Board Role: `Device`
-- Board Wi-Fi Channel: `1`
-- Device Payload: `Identifier`
-- Device Button GPIO: `0` *(Device Only)*
+- Board LED Pin: `2`
+- Board Button Pin: `0`
+- Board Monitor Channel: `1`
+- Device Payload: `Identifier and Stations`
+- Device Uplink URI: `localhost:1112`
 
 Once the configuration is complete, the project is ready to be built and flashed onto the device.
 

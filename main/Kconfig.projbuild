@@ -43,13 +43,13 @@ endmenu
 menu "Device config"
     choice DEVICE_PAYLOAD
         prompt "Device payload"
-        default DEVICE_PAYLOAD_IDENTIFIER
-
-        config DEVICE_PAYLOAD_IDENTIFIER
-            bool "Identifier"
+        default DEVICE_PAYLOAD_STATIONS
 
         config DEVICE_PAYLOAD_STATIONS
             bool "Identifier and Stations"
+
+        config DEVICE_PAYLOAD_IDENTIFIER
+            bool "Identifier"
     endchoice
 
     choice DEVICE_CHANNELS_2
